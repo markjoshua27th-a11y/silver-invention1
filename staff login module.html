@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIIAS System Login</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1f2937 0%, #374151 100%); /* Dark Blue/Gray Gradient */
+            min-height: 100vh;
+        }
+        .login-card {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.05); /* Slightly transparent background */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .login-input {
+            transition: all 0.3s;
+            background-color: #2c3541; /* Darker input field */
+        }
+        .login-input:focus {
+            box-shadow: 0 0 0 3px rgba(252, 211, 77, 0.5); /* Focus ring color: yellow-300 */
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4">
+
+    <div class="login-card max-w-md w-full p-8 md:p-10 rounded-xl shadow-2xl space-y-6">
+        
+        <!-- Header & Branding -->
+        <div class="text-center space-y-2">
+            <div class="inline-block p-3 rounded-full bg-yellow-500 shadow-lg">
+                <svg class="text-gray-900" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17.5l-4-3-4 3V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11.5l-4 3z"></path></svg>
+            </div>
+            <h1 class="text-3xl font-bold text-white">PIIAS Staff Login</h1>
+            <p class="text-gray-400">Restricted Access: Facilitator, Admin, & Super Admin</p>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="space-y-4">
+            <div>
+                <label for="username" class="block text-sm font-medium text-gray-300 mb-1">Username</label>
+                <input type="text" id="username" name="username" required 
+                       class="login-input w-full px-4 py-3 border border-gray-600 rounded-lg text-white placeholder-gray-500 focus:ring-yellow-500 focus:border-yellow-500"
+                       placeholder="Enter your staff ID">
+            </div>
+            
+            <div>
+                <label for="password" class="block text-sm font-medium text-gray-300 mb-1">Password</label>
+                <input type="password" id="password" name="password" required 
+                       class="login-input w-full px-4 py-3 border border-gray-600 rounded-lg text-white placeholder-gray-500 focus:ring-yellow-500 focus:border-yellow-500"
+                       placeholder="••••••••">
+            </div>
+            
+            <!-- Error Message -->
+            <div id="error-message" class="text-red-400 text-sm font-medium hidden p-2 bg-red-900 bg-opacity-30 border border-red-800 rounded-lg text-center">
+                Invalid credentials or insufficient role access.
+            </div>
+
+            <button type="submit" 
+                    class="w-full bg-yellow-500 text-gray-900 font-extrabold py-3 rounded-lg shadow-lg hover:bg-yellow-400 transition-colors transform hover:scale-[1.01] focus:outline-none focus:ring-4 focus:ring-yellow-500 focus:ring-opacity-50">
+                Log In Securely
+            </button>
+        </form>
+
+        <!-- Footer Link -->
+        <div class="text-center pt-4 border-t border-gray-700">
+            <a href="#" class="text-sm text-gray-400 hover:text-yellow-500 transition-colors">Forgot Password / System Help</a>
+        </div>
+    </div>
+
+    <script type="module">
+        // Simulated User Database (Only users with specific roles can log in)
+        const USERS = [
+            { username: 'superadmin', password: 'admin123', role: 'Super Admin', redirect: 'super admin console.html' },
+            { username: 'admin_head', password: 'head123', role: 'Admin', redirect: 'admin console.html' },
+            { username: 'facilitator1', password: 'teach123', role: 'Facilitator', redirect: 'facilitator console.html' },
+            
+            // Student user (will be rejected)
+            { username: 'student_user', password: 'studentpwd', role: 'Student', redirect: 'student_portal.html' },
+        ];
+        
+        const loginForm = document.getElementById('login-form');
+        const errorMessage = document.getElementById('error-message');
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            errorMessage.classList.add('hidden');
+
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            const user = USERS.find(u => u.username === username && u.password === password);
+
+            if (user) {
+                // Check if the user has one of the authorized roles
+                const authorizedRoles = ['Super Admin', 'Admin', 'Facilitator'];
+                if (authorizedRoles.includes(user.role)) {
+                    // Successful login and authorized role. Redirect based on role.
+                    console.log(`Login successful. Redirecting ${user.role} to ${user.redirect}`);
+                    
+                    // In a real application, you would set a session token here.
+                    // For this simulation, we redirect immediately.
+                    window.location.href = user.redirect;
+                } else {
+                    // Valid credentials, but unauthorized role (e.g., a 'Student' trying to log in here)
+                    errorMessage.textContent = 'Your user role is not authorized to access this staff portal.';
+                    errorMessage.classList.remove('hidden');
+                }
+            } else {
+                // Invalid username or password
+                errorMessage.textContent = 'Invalid username or password. Please try again.';
+                errorMessage.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

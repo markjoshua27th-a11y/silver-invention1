@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIIAS SHS Facilitator Console</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for better aesthetics */
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background-color: #93c5fd; /* blue-300 */
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background-color: #f3f4f6; /* gray-100 */
+        }
+        /* Style for active contact in the chat list */
+        .contact-item.active {
+            background-color: #e0f2fe; /* blue-100 */
+            border-left: 4px solid #3b82f6; /* blue-500 */
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100">
+
+    <div id="app">
+        <!-- HEADER - FACILITATOR IDENTITY -->
+        <header class="bg-white shadow-md p-4 flex items-center justify-between sticky top-0 z-50">
+            <div class="flex items-center space-x-4">
+                <div class="bg-black-900 p-2 rounded-lg">
+                   <!-- Placeholder logo for PIIAS -->
+                   <svg class="text-yellow-400" xmlns="http://www.w3.org/2000/svg" width="39" height="39" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 7-7 7-7-7z"></path><path d="M12 9l7 7-7 7-7-7z"></path></svg>
+                   </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold text-blue-900">Polaris Institute for Interdisciplinary Arts & Sciences</h1>
+                    <p class="text-sm text-gray-600">Facilitator Console</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4 text-right">
+                <button class="relative text-gray-500 hover:text-gray-700 focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <!-- Notification for pending grades/messages -->
+                    <span class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">4</span>
+                </button>
+                <div class="flex items-center space-x-3">
+                    <!-- Placeholder Profile Image -->
+                    <img src="https://placehold.co/100x100/1e40af/ffffff?text=JC" alt="Facilitator Profile" class="w-12 h-12 rounded-full border-2 border-blue-400 object-cover">
+                    <div>
+                        <p class="font-semibold text-gray-800">Mr. Juan Dela Cruz</p>
+                        <p class="text-xs text-gray-500">Facilitator</p>
+                        <a href="loginmodule.html" class="text-red-600 hover:text-red-800 transition-colors">Log Out</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- NAVIGATION -->
+        <nav class="bg-blue-800 text-white">
+            <ul class="flex justify-center items-center" id="nav-buttons">
+                <li class="flex-1">
+                    <button class="nav-button w-full flex flex-col md:flex-row items-center justify-center space-x-0 md:space-x-2 p-3 text-center text-sm font-medium bg-blue-900 text-yellow-400" data-page="dashboard-page">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                        <span>Dashboard</span>
+                    </button>
+                </li>
+                <li class="flex-1">
+                    <button class="nav-button w-full flex flex-col md:flex-row items-center justify-center space-x-0 md:space-x-2 p-3 text-center text-sm font-medium hover:bg-blue-700" data-page="activity-management-page">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="13" x2="12" y2="17"></line><line x1="10" y1="15" x2="14" y2="15"></line></svg>
+                        <span>Activities</span>
+                    </button>
+                </li>
+                <li class="flex-1">
+                    <button class="nav-button w-full flex flex-col md:flex-row items-center justify-center space-x-0 md:space-x-2 p-3 text-center text-sm font-medium hover:bg-blue-700" data-page="grade-release-page">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                        <span>Gradebook</span>
+                    </button>
+                </li>
+                 <li class="flex-1">
+                    <button class="nav-button w-full flex flex-col md:flex-row items-center justify-center space-x-0 md:space-x-2 p-3 text-center text-sm font-medium hover:bg-blue-700" data-page="announcements-page">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg>
+                        <span>Announcements</span>
+                    </button>
+                </li>
+                <li class="flex-1">
+                    <button class="nav-button w-full flex flex-col md:flex-row items-center justify-center space-x-0 md:space-x-2 p-3 text-center text-sm font-medium hover:bg-blue-700" data-page="messages-page">
+                        <!-- NEW MAIL ICON -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><polyline points="22 7 12 14 2 7"></polyline></svg>
+                        <span>Messages</span>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+
+        <main>
+            <!-- 1. DASHBOARD PAGE -->
+            <div id="dashboard-page" class="page p-6 md:p-8">
+                <div class="bg-gradient-to-r from-blue-700 to-blue-900 text-white p-6 rounded-lg shadow-lg mb-8">
+                    <h2 class="text-3xl font-bold">Welcome back, Mr. Dela Cruz!</h2>
+                    <p id="date-time" class="mt-2 text-blue-200">Loading date and time...</p>
+                    <p class="mt-1 text-blue-200">Ready to inspire today's Golden Knights.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-blue-600">
+                        <h3 class="font-bold text-xl text-blue-800 mb-3 flex items-center space-x-2">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                            <span>Pending Grades</span>
+                        </h3>
+                        <p class="text-4xl font-extrabold text-red-600 mb-2">12</p>
+                        <p class="text-gray-600">Total submissions awaiting your review.</p>
+                        <button onclick="showPage('grade-release-page')" class="text-blue-600 hover:underline mt-4 inline-block font-semibold">Go to Gradebook &rarr;</button>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-yellow-400">
+                        <h3 class="font-bold text-xl text-blue-800 mb-3 flex items-center space-x-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            <span>My Students</span>
+                        </h3>
+                        <p class="text-4xl font-extrabold text-blue-600 mb-2">45</p>
+                        <p class="text-gray-600">Across 2 sections of URBECO 11.</p>
+                        <button class="text-blue-600 hover:underline mt-4 inline-block font-semibold">View Class Roster &rarr;</button>
+                    </div>
+
+                    <div class="bg-yellow-400 text-blue-900 p-6 rounded-lg shadow-md">
+                        <h3 class="font-bold text-xl mb-3">Quick Actions</h3>
+                        <ul class="space-y-2 list-disc list-inside font-semibold">
+                            <li><button onclick="showPage('activity-management-page'); setActiveTab('activity-creation-tab');" class="hover:underline">Create New Activity</button></li>
+                            <li><button onclick="showPage('grade-release-page');" class="hover:underline">Review Final Grades</button></li>
+                            <li><button onclick="showPage('messages-page');" class="hover:underline">Send Message to Student</button></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. ACTIVITY MANAGEMENT PAGE (Release Activity) -->
+            <div id="activity-management-page" class="page hidden p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-blue-900 mb-6">Activity Management & Submissions</h2>
+                <div class="mb-4 border-b border-gray-200">
+                    <ul class="flex flex-wrap -mb-px" id="activity-tabs-list">
+                        <li class="mr-2">
+                            <button class="activity-tab-button inline-block p-4 rounded-t-lg border-b-2 text-blue-600 border-blue-600" data-tab="activity-creation-tab">Create/Release Activity</button>
+                        </li>
+                        <li class="mr-2">
+                            <button class="activity-tab-button inline-block p-4 rounded-t-lg border-b-2 border-transparent hover:text-gray-600 hover:border-gray-300" data-tab="submissions-review-tab">Review Submissions</button>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Activity Creation Tab -->
+                <div id="activity-creation-tab" class="activity-tab-content bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-blue-800 mb-4">New Learning Activity</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="course-select" class="block text-sm font-medium text-gray-700 mb-1">Course</label>
+                            <select id="course-select" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                                <option value="urbeco">URBECO 11: Symbiotic Cities</option>
+                                <option value="vrhist">VRHIST 11: Reconstructing Antiquity</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="activity-title" class="block text-sm font-medium text-gray-700 mb-1">Activity Title</label>
+                            <input type="text" id="activity-title" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="e.g., Vertical Farming Design Proposal">
+                        </div>
+                        <div>
+                            <label for="due-date" class="block text-sm font-medium text-gray-700 mb-1">Due Date</label>
+                            <input type="date" id="due-date" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="max-points" class="block text-sm font-medium text-gray-700 mb-1">Maximum Points</label>
+                            <input type="number" id="max-points" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" value="100">
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <label for="activity-description" class="block text-sm font-medium text-gray-700 mb-1">Description / Instructions</label>
+                        <textarea id="activity-description" rows="5" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="Provide detailed instructions here..."></textarea>
+                    </div>
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="releaseActivity()" class="bg-gradient-to-r from-blue-600 to-blue-800 text-white font-bold py-3 px-6 rounded-lg shadow-lg hover:from-blue-700 hover:to-blue-900 transition-colors">
+                            <svg class="inline mr-2" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>
+                            Release Activity
+                        </button>
+                    </div>
+                    <p id="release-status" class="mt-4 text-sm font-medium text-green-600 hidden">Activity successfully released!</p>
+                </div>
+
+                <!-- Submissions Review Tab -->
+                <div id="submissions-review-tab" class="activity-tab-content hidden bg-white p-6 rounded-lg shadow-md">
+                     <h3 class="text-xl font-bold text-blue-800 mb-4">Pending Submissions for URBECO 11</h3>
+                     <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left text-gray-600">
+                            <thead class="text-xs text-gray-700 uppercase bg-gray-100">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">Activity</th>
+                                    <th scope="col" class="px-6 py-3">Due Date</th>
+                                    <th scope="col" class="px-6 py-3 text-center">Submissions (Pending)</th>
+                                    <th scope="col" class="px-6 py-3 text-center">Total Students</th>
+                                    <th scope="col" class="px-6 py-3">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium">Module 4: Eco-Materials Report</td>
+                                    <td class="px-6 py-4">Oct 15, 2025</td>
+                                    <td class="px-6 py-4 text-center font-bold text-red-600">4</td>
+                                    <td class="px-6 py-4 text-center">25</td>
+                                    <td class="px-6 py-4"><button class="text-blue-600 hover:text-blue-800 font-semibold text-sm">Review Now</button></td>
+                                </tr>
+                                <tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-medium">Case Study: Vertical Forests</td>
+                                    <td class="px-6 py-4">Sept 28, 2025</td>
+                                    <td class="px-6 py-4 text-center font-bold text-green-600">0</td>
+                                    <td class="px-6 py-4 text-center">25</td>
+                                    <td class="px-6 py-4"><span class="text-gray-500 text-sm">All Graded</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. GRADE RELEASE PAGE (Release Grades) -->
+            <div id="grade-release-page" class="page hidden p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-blue-900 mb-6">Final Grade Management</h2>
+                 <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-6">
+                        <!-- Dynamic Title -->
+                        <h3 class="text-xl font-bold text-blue-800 mb-3 md:mb-0" id="gradebook-course-title">URBECO 11: First Semester Grades</h3>
+                        <!-- Button now opens the modal -->
+                        <button onclick="openGradeModal()" class="bg-yellow-500 text-blue-900 font-bold py-2 px-4 rounded-lg shadow-md hover:bg-yellow-400 transition-colors">
+                            <svg class="inline mr-2" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            Release Final Grades to Students
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Status Banner -->
+                    <div id="grade-release-status" class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-800 p-4 mb-4 rounded-r-lg">
+                        <p class="font-bold">Status:</p>
+                        <p>Grades for this course are currently UNRELEASED. Click the button above to publish them to student portals.</p>
+                    </div>
+                    
+                    <!-- Course Selection dropdown added above the table for quick switching -->
+                    <div class="mb-4 flex items-center space-x-3">
+                        <label for="grade-course-switcher" class="text-sm font-medium text-gray-700">Viewing Grades For:</label>
+                        <select id="grade-course-switcher" onchange="loadGradebookData(this.value)" class="p-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                            <option value="urbeco">URBECO 11: Symbiotic Cities</option>
+                            <option value="vrhist">VRHIST 11: Reconstructing Antiquity</option>
+                        </select>
+                    </div>
+
+
+                    <div class="overflow-x-auto custom-scroll max-h-[60vh]">
+                        <table class="w-full text-sm text-left text-gray-600 min-w-max">
+                            <thead class="text-xs text-gray-700 uppercase bg-gray-100 sticky top-0">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">Student Name (ID)</th>
+                                    <th scope="col" class="px-6 py-3 text-center">Q1 Grade</th>
+                                    <th scope="col" class="px-6 py-3 text-center">Q2 Grade</th>
+                                    <th scope="col" class="px-6 py-3 text-center">Final Grade</th>
+                                    <th scope="col" class="px-6 py-3">Remarks</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Table content will be loaded dynamically by loadGradebookData() -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. ANNOUNCEMENTS PAGE (Kept simple) -->
+            <div id="announcements-page" class="page hidden p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-blue-900 mb-6">Announcements</h2>
+                <div class="space-y-6">
+                    <div class="announcement-card bg-white p-6 rounded-lg shadow-md border-l-4 border-yellow-400">
+                        <h3 class="font-bold text-xl text-blue-900">Reminder: Faculty Meeting</h3>
+                        <p class="text-sm text-gray-500 mb-3">September 28, 2025</p>
+                        <p class="text-gray-700 leading-relaxed">All facilitators are reminded of the mandatory faculty meeting tomorrow, Sept 29, at 10:00 AM in the Main Hall.</p>
+                    </div>
+                    <div class="announcement-card bg-white p-6 rounded-lg shadow-md border-l-4 border-yellow-400">
+                        <h3 class="font-bold text-xl text-blue-900">Grade Submission Deadline</h3>
+                        <p class="text-sm text-gray-500 mb-3">September 15, 2025</p>
+                        <p class="text-gray-700 leading-relaxed">The final deadline for all first quarter grade submissions is October 31, 2025. Please use the Gradebook tool to finalize and release your grades.</p>
+                    </div>
+                     <button class="bg-green-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-green-700 transition-colors">
+                        Post New Announcement
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 5. MESSAGES PAGE -->
+            <div id="messages-page" class="page hidden p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-blue-900 mb-6">Secure Messaging Center</h2>
+                <div class="flex h-[75vh] bg-white rounded-xl shadow-xl overflow-hidden border border-gray-200">
+                    
+                    <!-- Contact List (Left Sidebar) -->
+                    <div class="w-full md:w-1/3 border-r border-gray-200 flex flex-col">
+                        <div class="p-4 border-b border-gray-200 bg-gray-50">
+                            <input type="text" placeholder="Search students or colleagues..." class="w-full p-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm">
+                        </div>
+                        <div id="contact-list" class="flex-grow custom-scroll overflow-y-auto">
+                            <!-- Contacts will be dynamically loaded here -->
+                        </div>
+                        <div class="p-2 border-t border-gray-200 text-xs text-gray-400 text-center">
+                            Messaging powered by PIIAS SecureComm
+                        </div>
+                    </div>
+                    
+                    <!-- Chat Area (Right Main View) -->
+                    <div id="chat-view-container" class="w-full md:w-2/3 flex flex-col bg-gray-50">
+                        <!-- Initial state -->
+                        <div id="chat-placeholder" class="flex-grow flex items-center justify-center text-gray-500">
+                            <div class="text-center p-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-3 text-blue-400"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                <p class="text-lg font-semibold text-blue-900">Select a conversation</p>
+                                <p class="text-sm">Contacts include students and fellow facilitators.</p>
+                            </div>
+                        </div>
+
+                        <!-- Active Chat View (hidden initially) -->
+                        <div id="active-chat" class="hidden flex flex-col flex-grow">
+                            <!-- Chat Header -->
+                            <div class="p-4 border-b border-gray-200 bg-white shadow-sm">
+                                <h4 id="chat-header-name" class="font-bold text-lg text-blue-900"></h4>
+                                <p id="chat-header-role" class="text-sm text-gray-500"></p>
+                            </div>
+
+                            <!-- Messages Body -->
+                            <div id="messages-body" class="flex-grow custom-scroll overflow-y-auto p-4 space-y-4">
+                                <!-- Messages will be dynamically loaded here -->
+                            </div>
+
+                            <!-- Message Input -->
+                            <div class="p-4 border-t border-gray-200 bg-white">
+                                <div class="flex space-x-3">
+                                    <input type="text" id="message-input" placeholder="Type your message..." class="flex-grow p-3 border border-gray-300 rounded-full focus:ring-blue-500 focus:border-blue-500">
+                                    <button onclick="sendMessage()" class="bg-blue-600 text-white p-3 rounded-full shadow-lg hover:bg-blue-700 transition-colors flex items-center justify-center w-12 h-12">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transform rotate-45 -mt-1"><line x1="22" y1="2" x2="11" y2="13"></line><line x1="22" y1="2" x2="15" y2="22"></line><line x1="11" y1="13" x2="2" y2="17"></line></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Grade Release Confirmation Modal -->
+    <div id="grade-release-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50" onclick="closeGradeModal()">
+        <div class="bg-white p-8 rounded-xl shadow-2xl max-w-lg w-full m-4" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-6 border-b pb-3">
+                <h3 class="text-2xl font-bold text-blue-900">Select Course for Grade Release</h3>
+                <button onclick="closeGradeModal()" class="text-gray-400 hover:text-gray-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            
+            <p class="text-gray-700 mb-4">Please select the course for which you wish to **finalize and release** the semester grades. This action cannot be undone!</p>
+
+            <label for="modal-course-select" class="block text-sm font-medium text-gray-700 mb-1">Course Selection</label>
+            <select id="modal-course-select" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 mb-6">
+                <option value="urbeco" data-title="URBECO 11: Symbiotic Cities">URBECO 11: Symbiotic Cities</option>
+                <option value="vrhist" data-title="VRHIST 11: Reconstructing Antiquity">VRHIST 11: Reconstructing Antiquity</option>
+            </select>
+            
+            <div class="flex justify-end space-x-3">
+                <button onclick="closeGradeModal()" class="text-gray-700 border border-gray-300 py-2 px-4 rounded-lg hover:bg-gray-100 transition-colors">Cancel</button>
+                <button onclick="confirmGradeRelease()" class="bg-yellow-500 text-blue-900 font-bold py-2 px-4 rounded-lg shadow-md hover:bg-yellow-400 transition-colors">
+                    Confirm Release
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- End Modal -->
+
+<script>
+    // --- SIMULATED DATA FOR MESSAGING ---
+    const contacts = [
+        { id: 'S-2025-0040', name: 'Pedro Santos', role: 'Student (URBECO 11)', type: 'student' },
+        { id: 'F-2023-010', name: 'Ms. Alice Chen', role: 'Facilitator (Physics)', type: 'colleague' },
+        { id: 'S-2025-0015', name: 'Jane Doe', role: 'Student (VRHIST 11)', type: 'student' },
+        { id: 'F-2021-005', name: 'Dr. Ben Reyes', role: 'Facilitator (Math)', type: 'colleague' },
+        { id: 'S-2025-0030', name: 'Ellen Joe', role: 'Student (URBECO 11)', type: 'student' },
+    ];
+
+    // Simulated message history (indexed by contact ID)
+    const messageHistory = {
+        'S-2025-0040': [
+            { sender: 'other', text: "Hi Mr. Dela Cruz, I had a quick question about the final project rubric. Are we allowed to use 3D modeling software?", timestamp: '10:05 AM' },
+            { sender: 'self', text: "Hello Pedro. Yes, 3D modeling is highly encouraged for the proposal. Just ensure you include a detailed technical write-up as well.", timestamp: '10:15 AM' },
+            { sender: 'other', text: "Got it, thank you!", timestamp: '10:16 AM' },
+        ],
+        'F-2023-010': [
+            { sender: 'other', text: "Alice: The deadline for releasing Q1 grades has been moved to next Tuesday. Can you confirm you received the memo?", timestamp: 'Yesterday 3:00 PM' },
+            { sender: 'self', text: "Juan: Confirmed, Alice. Thanks for the heads-up. I'll finalize my URBECO grades this weekend.", timestamp: 'Yesterday 3:05 PM' },
+        ],
+    };
+
+    let activeChatId = null;
+
+    // Helper function to show pages
+    function showPage(pageId) {
+        const pages = document.querySelectorAll('.page');
+        const navButtons = document.querySelectorAll('.nav-button');
+
+        pages.forEach(page => page.classList.add('hidden'));
+        document.getElementById(pageId).classList.remove('hidden');
+
+        navButtons.forEach(button => {
+            button.classList.remove('bg-blue-900', 'text-yellow-400');
+            button.classList.add('hover:bg-blue-700');
+        });
+        const activeButton = document.querySelector(`.nav-button[data-page="${pageId}"]`);
+        if (activeButton) {
+            activeButton.classList.add('bg-blue-900', 'text-yellow-400');
+            activeButton.classList.remove('hover:bg-blue-700');
+        }
+        
+        // Load contacts when the message page is opened
+        if (pageId === 'messages-page') {
+            loadContacts();
+        }
+    }
+
+    // Helper function to set active tab for the Activity Management page
+    function setActiveTab(tabId) {
+        const tabButtons = document.querySelectorAll('.activity-tab-button');
+        const tabContents = document.querySelectorAll('.activity-tab-content');
+
+        tabButtons.forEach(btn => {
+            btn.classList.remove('text-blue-600', 'border-blue-600');
+            btn.classList.add('border-transparent', 'hover:text-gray-600', 'hover:border-gray-300');
+        });
+        
+        const activeButton = document.querySelector(`.activity-tab-button[data-tab="${tabId}"]`);
+        if (activeButton) {
+            activeButton.classList.add('text-blue-600', 'border-blue-600');
+            activeButton.classList.remove('border-transparent', 'hover:text-gray-600', 'hover:border-gray-300');
+        }
+
+        tabContents.forEach(content => content.classList.add('hidden'));
+        document.getElementById(tabId).classList.remove('hidden');
+    }
+
+    // --- MESSAGING FUNCTIONS ---
+    function loadContacts() {
+        const contactList = document.getElementById('contact-list');
+        contactList.innerHTML = '';
+
+        contacts.forEach(contact => {
+            const initials = contact.name.split(' ').map(n => n[0]).join('');
+            const contactHtml = `
+                <div id="contact-${contact.id}" class="contact-item flex items-center p-3 space-x-3 border-b border-gray-100 cursor-pointer hover:bg-blue-50 transition-colors ${activeChatId === contact.id ? 'active' : ''}" onclick="openChat('${contact.id}')">
+                    <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-bold text-white text-sm ${contact.type === 'student' ? 'bg-blue-500' : 'bg-green-500'}">
+                        ${initials}
+                    </div>
+                    <div class="flex-grow overflow-hidden">
+                        <p class="font-semibold text-gray-900 truncate">${contact.name}</p>
+                        <p class="text-xs text-gray-500 truncate">${contact.role}</p>
+                    </div>
+                </div>
+            `;
+            contactList.innerHTML += contactHtml;
+        });
+    }
+
+    function openChat(contactId) {
+        activeChatId = contactId;
+        const contact = contacts.find(c => c.id === contactId);
+
+        if (!contact) return;
+
+        // Update UI headers
+        document.getElementById('chat-header-name').textContent = contact.name;
+        document.getElementById('chat-header-role').textContent = contact.role;
+
+        // Show active chat, hide placeholder
+        document.getElementById('chat-placeholder').classList.add('hidden');
+        document.getElementById('active-chat').classList.remove('hidden');
+
+        // Highlight active contact
+        document.querySelectorAll('.contact-item').forEach(item => {
+            item.classList.remove('active');
+        });
+        document.getElementById(`contact-${contactId}`).classList.add('active');
+
+        // Load messages
+        loadMessages(contactId);
+        
+        // Set focus to the input field
+        document.getElementById('message-input').focus();
+    }
+
+    function loadMessages(contactId) {
+        const messagesBody = document.getElementById('messages-body');
+        messagesBody.innerHTML = '';
+        
+        // Get message history, defaulting to an empty array for new chats
+        const messages = messageHistory[contactId] || [];
+
+        messages.forEach(msg => {
+            const isSelf = msg.sender === 'self';
+            // Styling is applied directly for clarity on self vs. other
+            const messageClass = isSelf ? 'self-end bg-blue-600 text-white rounded-br-none' : 'self-start bg-gray-200 text-gray-800 rounded-tl-none';
+
+            const messageHtml = `
+                <div class="flex ${isSelf ? 'justify-end' : 'justify-start'}">
+                    <div class="max-w-xs md:max-w-md p-3 rounded-xl shadow-sm ${messageClass}">
+                        <p class="text-sm">${msg.text}</p>
+                        <span class="block text-right text-xs mt-1 opacity-75">${msg.timestamp}</span>
+                    </div>
+                </div>
+            `;
+            messagesBody.innerHTML += messageHtml;
+        });
+        
+        // Scroll to bottom after loading new messages
+        messagesBody.scrollTop = messagesBody.scrollHeight;
+    }
+
+    function sendMessage() {
+        const input = document.getElementById('message-input');
+        const text = input.value.trim();
+
+        if (text === "" || activeChatId === null) return;
+
+        const now = new Date();
+        const timestamp = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: 'numeric', hour12: true });
+
+        // Add new message to history (simulated persistence)
+        if (!messageHistory[activeChatId]) {
+            messageHistory[activeChatId] = [];
+        }
+        messageHistory[activeChatId].push({
+            sender: 'self',
+            text: text,
+            timestamp: timestamp
+        });
+
+        // Reload messages to show the new one
+        loadMessages(activeChatId);
+        
+        // Clear input
+        input.value = '';
+        input.focus();
+    }
+    
+    // --- ACTIVITY MANAGEMENT FUNCTIONS ---
+    function releaseActivity() {
+        const title = document.getElementById('activity-title').value;
+        const due = document.getElementById('due-date').value;
+        const status = document.getElementById('release-status');
+        
+        if (title.trim() === "" || due.trim() === "") {
+             status.textContent = "Error: Please fill in the activity title and due date.";
+             status.classList.remove('text-green-600', 'hidden');
+             status.classList.add('text-red-600');
+             return;
+        }
+
+        // Simulate activity release success
+        status.textContent = `Activity "${title}" for URBECO 11 successfully released!`;
+        status.classList.remove('text-red-600', 'hidden');
+        status.classList.add('text-green-600');
+        
+        // Clear form fields
+        document.getElementById('activity-title').value = '';
+        document.getElementById('due-date').value = '';
+        document.getElementById('activity-description').value = '';
+        
+        setTimeout(() => {
+            status.classList.add('hidden');
+        }, 3000);
+    }
+    
+    // --- GRADEBOOK MANAGEMENT FUNCTIONS ---
+
+    // Data Structure to simulate grade data for different courses
+    const gradebookData = {
+        'urbeco': {
+            title: "URBECO 11: Symbiotic Cities",
+            isReleased: false,
+            students: [
+                { id: '2025-0001', name: 'Anastasia Randova', q1: 94, q2: 92 },
+                { id: '2025-0015', name: 'Jane Doe', q1: 88, q2: 90 },
+                { id: '2025-0030', name: 'Ellen Joe', q1: 70, q2: 73 },
+                { id: '2025-0040', name: 'Pedro Santos', q1: 96, q2: 97 },
+                { id: '2025-0045', name: 'Maria Lopez', q1: 81, q2: 85 },
+            ]
+        },
+        'vrhist': {
+            title: "VRHIST 11: Reconstructing Antiquity",
+            isReleased: false,
+            students: [
+                { id: '2025-0002', name: 'Marcus Aurelius', q1: 85, q2: 88 },
+                { id: '2025-0020', name: 'Cleopatra Jones', q1: 98, q2: 95 },
+                { id: '2025-0035', name: 'Lucius Varrus', q1: 78, q2: 80 },
+                { id: '2025-0050', name: 'Hanako Tanaka', q1: 90, q2: 91 },
+            ]
+        }
+    };
+    
+    let currentCourseCode = 'urbeco'; // Default course
+
+    function recalculateFinalGrade(inputElement) {
+        const row = inputElement.closest('tr');
+        if (!row) return;
+
+        const q1Input = row.cells[1].querySelector('input');
+        const q2Input = row.cells[2].querySelector('input');
+        const finalGradeCell = row.cells[3];
+        const remarksCell = row.cells[4].querySelector('span');
+
+        const q1 = parseInt(q1Input.value) || 0;
+        const q2 = parseInt(q2Input.value) || 0;
+        
+        // Basic Final Grade calculation (50/50 split of quarters)
+        const finalGrade = Math.round((q1 + q2) / 2);
+        
+        // Passing grade is 75
+        const passed = finalGrade >= 75; 
+        const gradeColor = passed ? 'text-blue-800' : 'text-red-600';
+        const remarks = passed ? 'Passed' : 'Failed';
+        const remarksColor = passed ? 'text-green-600' : 'text-red-600';
+
+        finalGradeCell.textContent = finalGrade;
+        finalGradeCell.className = `px-6 py-4 text-center font-bold text-lg ${gradeColor}`;
+        remarksCell.textContent = remarks;
+        remarksCell.className = remarksColor + ' font-semibold';
+    }
+
+
+    function loadGradebookData(courseCode) {
+        const data = gradebookData[courseCode];
+        if (!data) return;
+
+        currentCourseCode = courseCode;
+        
+        // 1. Update Title
+        document.getElementById('gradebook-course-title').textContent = data.title + ': First Semester Grades';
+        
+        // 2. Update Status Banner
+        const gradeStatus = document.getElementById('grade-release-status');
+        if (data.isReleased) {
+             gradeStatus.innerHTML = `<p class="font-bold">Status: Grades for ${data.title} Successfully RELEASED!</p><p>Students can now view their final grades.</p>`;
+             gradeStatus.classList.remove('bg-yellow-100', 'border-yellow-500', 'text-yellow-800');
+             gradeStatus.classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+        } else {
+             gradeStatus.innerHTML = `<p class="font-bold">Status: Grades for ${data.title} are UNRELEASED.</p><p>Click the Release button to publish them to student portals.</p>`;
+             gradeStatus.classList.add('bg-yellow-100', 'border-yellow-500', 'text-yellow-800');
+             gradeStatus.classList.remove('bg-green-100', 'border-green-500', 'text-green-800');
+        }
+
+        // 3. Populate Table
+        const tableBody = document.querySelector('#grade-release-page tbody');
+        tableBody.innerHTML = ''; // Clear existing rows
+
+        data.students.forEach(student => {
+            const finalGrade = Math.round((student.q1 + student.q2) / 2);
+            const passed = finalGrade >= 75; 
+            const gradeColor = passed ? 'text-blue-800' : 'text-red-600';
+            const remarks = passed ? 'Passed' : 'Failed';
+            const remarksColor = passed ? 'text-green-600' : 'text-red-600';
+            
+            const row = `
+                <tr class="bg-white border-b hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-gray-900">${student.name} (${student.id})</td>
+                    <td class="px-6 py-4 text-center"><input type="number" value="${student.q1}" class="w-16 p-1 border rounded text-center" onchange="recalculateFinalGrade(this)"></td>
+                    <td class="px-6 py-4 text-center"><input type="number" value="${student.q2}" class="w-16 p-1 border rounded text-center" onchange="recalculateFinalGrade(this)"></td>
+                    <td class="px-6 py-4 text-center font-bold text-lg ${gradeColor}">${finalGrade}</td>
+                    <td class="px-6 py-4"><span class="${remarksColor} font-semibold">${remarks}</span></td>
+                </tr>
+            `;
+            tableBody.innerHTML += row;
+        });
+
+        if (data.students.length === 0) {
+             tableBody.innerHTML = '<tr><td colspan="5" class="px-6 py-4 text-center text-gray-500">No student data available for this course.</td></tr>';
+        }
+    }
+    
+    // Modal Functions
+    function openGradeModal() {
+        // Set the modal selector to match the currently viewed gradebook course
+        document.getElementById('modal-course-select').value = currentCourseCode;
+        document.getElementById('grade-release-modal').classList.remove('hidden');
+    }
+
+    function closeGradeModal() {
+        document.getElementById('grade-release-modal').classList.add('hidden');
+    }
+
+    function confirmGradeRelease() {
+        const select = document.getElementById('modal-course-select');
+        const courseCode = select.value;
+        const subjectTitle = select.options[select.selectedIndex].dataset.title;
+        
+        releaseFinalGrades(courseCode, subjectTitle);
+        closeGradeModal();
+    }
+    
+    function releaseFinalGrades(courseCode, subjectTitle) {
+        // 1. Simulate API call to release grades (Update data structure)
+        if (gradebookData[courseCode]) {
+            gradebookData[courseCode].isReleased = true;
+        }
+
+        // 2. Update status banner for the currently viewed course (if it matches the one released)
+        if (courseCode === currentCourseCode) {
+             const gradeStatus = document.getElementById('grade-release-status');
+             gradeStatus.innerHTML = `<p class="font-bold">Status: Grades for ${subjectTitle} Successfully RELEASED!</p><p>Students can now view their final grades.</p>`;
+             gradeStatus.classList.remove('bg-yellow-100', 'border-yellow-500', 'text-yellow-800');
+             gradeStatus.classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+        } else {
+             // If they released a course not currently viewed, reload the currently viewed course status.
+             loadGradebookData(currentCourseCode);
+        }
+    }
+
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const navButtons = document.querySelectorAll('.nav-button');
+        const activityTabButtons = document.querySelectorAll('.activity-tab-button');
+
+        // Initial Page Load
+        showPage('dashboard-page');
+        setActiveTab('activity-creation-tab'); // Initialize default tab
+
+        // Navigation Button Listeners
+        navButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                showPage(button.dataset.page);
+            });
+        });
+
+        // Activity Management Tab Listeners
+        activityTabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                setActiveTab(button.dataset.tab);
+            });
+        });
+
+        const updateDateTime = () => {
+            // Use current date information from the original file's context
+            const now = new Date('2025-09-27T20:22:26'); 
+            const optionsDate = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const optionsTime = { hour: 'numeric', minute: 'numeric', hour12: true };
+            const formattedDate = now.toLocaleDateString('en-US', optionsDate);
+            const formattedTime = now.toLocaleTimeString('en-US', optionsTime);
+            const dateTimeElement = document.getElementById('date-time');
+            if (dateTimeElement) {
+                dateTimeElement.textContent = `It's ${formattedDate}, ${formattedTime}`;
+            }
+        };
+        updateDateTime();
+
+        // Initialize Gradebook with default course data
+        loadGradebookData(currentCourseCode);
+        
+        // Add event listener to send message when pressing Enter key
+        const messageInput = document.getElementById('message-input');
+        if (messageInput) {
+            messageInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+        }
+    });
+</script>
+
+</body>
+</html>

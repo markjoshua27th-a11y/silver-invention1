@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - PIAAS SHS Portal</title>
+    <link rel="icon" type="image/png" href="logo.png">    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="min-h-screen flex flex-col items-center justify-center p-4">
+        <div class="w-full max-w-md">
+            <div class="flex items-center justify-center space-x-4 mb-8">
+                <div class="bg-black-800 p-3 rounded-xl shadow-md">
+                  <img src="logo.png" width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" alt="University Logo">
+                </div>
+                <div>
+                     <h1 class="text-2xl md:text-3xl font-bold text-blue-900">Polaris Institute for Interdisciplinary Arts & Sciences
+</h1>
+
+                     <p class="text-base text-gray-600">Senior High School Portal</p>
+                </div>
+            </div>
+            
+            <div class="bg-white p-8 rounded-2xl shadow-lg">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">Welcome, Student!</h2>
+                    <p class="text-gray-500 mt-1">Please sign in to continue.</p>
+                </div>
+
+                <form id="login-form">
+                    <div>
+                        <div class="mb-4">
+                            <label for="student-id" class="block text-sm font-medium text-gray-700">Student ID</label>
+                            <input type="text" id="student-id" name="student-id" placeholder="e.g., 2025-0001" class="mt-1 w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition">
+                        </div>
+                        <div>
+                            <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                            <input type="password" id="password" name="password" placeholder="Enter your password" class="mt-1 w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition">
+                        </div>
+                        <div id="error-message" class="text-red-600 text-sm mt-2 text-center hidden"></div>
+                    </div>
+
+                    <div class="mt-8">
+                        <button type="submit" class="w-full bg-blue-700 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-800 transition-colors shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                            Login
+                        </button>
+                    </div>
+                </form>
+
+                <div class="text-center mt-6">
+                    <p class="text-sm text-gray-600">
+                        Not enrolled? 
+                        <a href="enrollment.html" class="font-semibold text-blue-600 hover:underline">Enroll now!</a>
+                    </p>
+                </div>
+            </div>
+             <p class="text-center text-xs text-gray-400 mt-8">© 2025 Polaris Institute for Interdisciplinary Arts & Sciences
+. All Rights Reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginForm = document.getElementById('login-form');
+            const studentIdInput = document.getElementById('student-id');
+            const passwordInput = document.getElementById('password');
+            const errorMessage = document.getElementById('error-message');
+
+            // Define the correct credentials
+            const CORRECT_ID = '2025-0001';
+            const CORRECT_PASSWORD = 'nimda';
+
+            loginForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+
+                const studentId = studentIdInput.value.trim();
+                const password = passwordInput.value;
+
+                errorMessage.classList.add('hidden');
+
+                if (studentId === '' || password === '') {
+                    errorMessage.textContent = 'Student Number and Password is blank';
+                    errorMessage.classList.remove('hidden');
+                } else if (studentId === CORRECT_ID && password === CORRECT_PASSWORD) {
+                    window.location.href = 'student_profile.html';
+                } else {
+                    errorMessage.textContent = 'Incorrect Student ID or Password. Please try again.';
+                    errorMessage.classList.remove('hidden');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
+

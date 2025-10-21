@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIIAS SHS Super Admin Console</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for better aesthetics */
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background-color: #fcd34d; /* yellow-300 */
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background-color: #f3f4f6; /* gray-100 */
+        }
+        /* Ensure table columns display correctly on mobile by making the container scrollable */
+        .overflow-x-auto {
+            -webkit-overflow-scrolling: touch;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100">
+
+    <div id="app">
+        <!-- HEADER - SUPER ADMIN IDENTITY (More exclusive colors) -->
+        <header class="bg-gray-800 shadow-xl p-4 flex items-center justify-between sticky top-0 z-50">
+            <div class="flex items-center space-x-4">
+                <div class="bg-yellow-500 p-2 rounded-lg">
+                   <!-- Placeholder logo for Super Admin (premium look) -->
+                   <svg class="text-gray-900" xmlns="http://www.w3.org/2000/svg" width="39" height="39" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17.5l-4-3-4 3V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11.5l-4 3z"></path></svg>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold text-yellow-400">PIIAS Global System Administration</h1>
+                    <p class="text-sm text-gray-400">Super Administrator Console - Highest Authority</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4 text-right">
+                <button class="relative text-gray-400 hover:text-white focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">1</span>
+                </button>
+                <div class="flex items-center space-x-3">
+                    <img src="https://placehold.co/100x100/fcd34d/1f2937?text=SA" alt="Super Admin Profile" class="w-12 h-12 rounded-full border-2 border-yellow-400 object-cover">
+                    <div>
+                        <p class="font-semibold text-white">Dr. Robert Neo</p>
+                        <p class="text-xs text-gray-400">Chief System Architect</p>
+                        <a href="loginmodule.html" class="text-red-400 hover:text-red-200 transition-colors">Log Out</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- NAVIGATION (Super Admin focused) -->
+        <nav class="bg-gray-700 text-white">
+            <ul class="flex justify-center items-center divide-x divide-gray-600" id="nav-buttons">
+                <!-- 1. Super Dashboard -->
+                <li class="flex-1">
+                    <button class="admin-nav-button w-full flex flex-col md:flex-row items-center justify-center space-x-0 md:space-x-2 p-3 text-center text-sm font-medium bg-gray-900 text-yellow-400" data-page="super-dashboard-page">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                        <span>Global Dashboard</span>
+                    </button>
+                </li>
+                <!-- 2. User & Role Management -->
+                <li class="flex-1">
+                    <button class="admin-nav-button w-full flex flex-col md:flex-row items-center justify-center space-x-0 md:space-x-2 p-3 text-center text-sm font-medium hover:bg-gray-600" data-page="user-management-page">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path><path d="M12 11c1.66 0 3-1.34 3-3V3c0-1.66-1.34-3-3-3s-3 1.34-3 3v5c0 1.66 1.34 3 3 3z"></path></svg>
+                        <span>User & Roles</span>
+                    </button>
+                </li>
+                <!-- 3. Configuration & Settings -->
+                <li class="flex-1">
+                    <button class="admin-nav-button w-full flex flex-col md:flex-row items-center justify-center space-x-0 md:space-x-2 p-3 text-center text-sm font-medium hover:bg-gray-600" data-page="system-config-page">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-8"></path><path d="M18.4 17l-3.5-3.5"></path><path d="M5.6 17l3.5-3.5"></path><path d="M12 4v-4"></path><path d="M18.4 7l-3.5 3.5"></path><path d="M5.6 7l3.5 3.5"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        <span>Configuration</span>
+                    </button>
+                </li>
+                 <!-- 4. Ticketing System (NEW) -->
+                <li class="flex-1">
+                    <button class="admin-nav-button w-full flex flex-col md:flex-row items-center justify-center space-x-0 md:space-x-2 p-3 text-center text-sm font-medium hover:bg-gray-600" data-page="ticketing-page">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V4a2 2 0 0 1 2-2h8.5L20 7.5V20a2 2 0 0 1-2 2h-6"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M3 14h6"></path><path d="M3 18h6"></path><path d="M3 22h6"></path></svg>
+                        <span>Ticketing / Support</span>
+                    </button>
+                </li>
+                <!-- 5. Audit Logs (Enhanced System Health) -->
+                <li class="flex-1">
+                    <button class="admin-nav-button w-full flex flex-col md:flex-row items-center justify-center space-x-0 md:space-x-2 p-3 text-center text-sm font-medium hover:bg-gray-600" data-page="audit-logs-page">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M12 10h.01"></path><path d="M9 10h.01"></path><path d="M15 10h.01"></path></svg>
+                        <span>Audit Logs</span>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+
+        <main>
+            <!-- 1. SUPER ADMIN DASHBOARD PAGE -->
+            <div id="super-dashboard-page" class="admin-page p-6 md:p-8">
+                <div class="bg-gradient-to-r from-gray-900 to-gray-700 text-white p-6 rounded-lg shadow-xl mb-8">
+                    <h2 class="text-3xl font-bold">Global System Overview</h2>
+                    <p id="date-time" class="mt-2 text-yellow-300">Loading date and time...</p>
+                    <p class="mt-1 text-gray-300">Monitoring all sub-systems and administrative roles.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-red-500">
+                        <h3 class="font-bold text-xl text-gray-800 mb-3 flex items-center space-x-2">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y2="16" x2="12" y2="12"></line></svg>
+                            <span>Total Users (System)</span>
+                        </h3>
+                        <p class="text-4xl font-extrabold text-gray-600 mb-2">590</p>
+                        <p class="text-gray-600">Students, Staff, and Admins registered.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-orange-500">
+                        <h3 class="font-bold text-xl text-gray-800 mb-3 flex items-center space-x-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                            <span>Open Support Tickets</span>
+                        </h3>
+                        <p class="text-4xl font-extrabold text-orange-600 mb-2">5</p>
+                        <p class="text-gray-600">Total reported bugs and issues needing attention.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-green-500">
+                        <h3 class="font-bold text-xl text-gray-800 mb-3 flex items-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                            <span>Security Score</span>
+                        </h3>
+                        <p class="text-4xl font-extrabold text-green-600 mb-2">A+</p>
+                        <p class="text-gray-600">Last audited: October 2025.</p>
+                    </div>
+                    
+                     <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-blue-500">
+                        <h3 class="font-bold text-xl text-gray-800 mb-3 flex items-center space-x-2">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-8"></path><path d="M18 20V4"></path><path d="M6 20v-4"></path></svg>
+                            <span>Database Load</span>
+                        </h3>
+                        <p class="text-4xl font-extrabold text-blue-600 mb-2">35%</p>
+                        <p class="text-gray-600">Current Firestore read/write usage.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. USER AND ROLE MANAGEMENT PAGE -->
+            <div id="user-management-page" class="admin-page hidden p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">System User & Role Management</h2>
+                
+                <div class="bg-white p-6 rounded-lg shadow-2xl border-t-4 border-red-600">
+                    <h3 class="text-xl font-bold text-red-800 mb-4">Manage Administrative Accounts</h3>
+                    <p class="text-gray-600 mb-6">Modify roles, activate, or deactivate staff and admin accounts.</p>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-red-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Current Role</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Account Status</th>
+                                    <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="user-management-list" class="bg-white divide-y divide-gray-200">
+                                <!-- Simulated Admin/Staff Users -->
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Ms. Evelyn Lim (Admin)</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">Admin</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Active</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+                                        <button onclick="simulateAction('Revoke Role', 'Ms. Lim')" class="text-red-600 hover:text-red-900 transition-colors mr-3">Revoke</button>
+                                        <button onclick="simulateAction('Reset Password', 'Ms. Lim')" class="text-gray-600 hover:text-gray-900 transition-colors">Reset Pwd</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Dr. John Reyes (Head)</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Faculty Head</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Active</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+                                        <button onclick="simulateAction('Change Role', 'Dr. Reyes')" class="text-red-600 hover:text-red-900 transition-colors mr-3">Change Role</button>
+                                        <button onclick="simulateAction('Deactivate', 'Dr. Reyes')" class="text-gray-600 hover:text-gray-900 transition-colors">Deactivate</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 3. CONFIGURATION & SETTINGS PAGE -->
+            <div id="system-config-page" class="admin-page hidden p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Global System Configuration</h2>
+                
+                <div class="bg-white p-6 rounded-lg shadow-2xl border-t-4 border-blue-600">
+                    <h3 class="text-xl font-bold text-blue-800 mb-4">Core System Environment Variables</h3>
+                    <p class="text-gray-600 mb-6">Adjust parameters that affect all users and sub-systems. **Use with caution.**</p>
+                    
+                    <div class="space-y-4 max-w-lg">
+                        
+                        <!-- Enrollment Status Toggle -->
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <label for="enrollment-status" class="block text-sm font-medium text-gray-700">Allow New Enrollment Submissions</label>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="enrollment-status" checked class="sr-only peer">
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-600"></div>
+                            </label>
+                        </div>
+                        
+                        <!-- API Key Visibility -->
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <label for="api-visibility" class="block text-sm font-medium text-gray-700">Display Public API Key in Dev Mode</label>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="api-visibility" class="sr-only peer">
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-600"></div>
+                            </label>
+                        </div>
+                        
+                        <!-- Maintenance Mode Button -->
+                        <button onclick="simulateAction('Initiate Maintenance Mode', 'System')" class="w-full bg-red-600 text-white font-bold py-3 px-6 rounded-lg shadow-lg hover:bg-red-700 transition-colors flex items-center justify-center space-x-2">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 10.3a1 1 0 0 0 0 1.4l2.5 2.5a1 1 0 0 0 1.4 0l.7-.7a1 1 0 0 0 0-1.4l-2.5-2.5a1 1 0 0 0-1.4 0z"></path><path d="M18.3 14.7a1 1 0 0 1 0 1.4l-2.5 2.5a1 1 0 0 1-1.4 0l-.7-.7a1 1 0 0 1 0-1.4l2.5-2.5a1 1 0 0 1 1.4 0z"></path><path d="M10 12h.01"></path><path d="M14 12h.01"></path><path d="M18 12h.01"></path><path d="M22 12c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2s10 4.48 10 10z"></path></svg>
+                            <span>Toggle Global Maintenance Mode</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 4. TICKETING SYSTEM PAGE (NEW) -->
+            <div id="ticketing-page" class="admin-page hidden p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">User Complaint & Bug Ticketing</h2>
+                
+                <div class="bg-white p-6 rounded-lg shadow-2xl border-t-4 border-orange-500">
+                    <h3 class="text-xl font-bold text-orange-800 mb-4">Active Support Queue (<span id="open-ticket-count">5</span> Open)</h3>
+                    <p class="text-gray-600 mb-6">Review and manage issues reported by system users (students, staff, and faculty).</p>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-orange-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ticket ID</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Subject</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Reported By</th>
+                                    <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Priority</th>
+                                    <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ticketing-list" class="bg-white divide-y divide-gray-200">
+                                <!-- Simulated Tickets -->
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-mono text-gray-900">TKT-2034</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">Cannot upload assignment files (BUG)</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Student: A. Dela Cruz</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-center">
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">High</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-center">
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">Open</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+                                        <button onclick="simulateAction('View Details', 'TKT-2034')" class="text-blue-600 hover:text-blue-900 transition-colors mr-3">View</button>
+                                        <button onclick="simulateAction('Set to In Progress', 'TKT-2034')" class="text-yellow-600 hover:text-yellow-900 transition-colors mr-3">Progress</button>
+                                        <button onclick="simulateAction('Resolve', 'TKT-2034')" class="text-green-600 hover:text-green-900 transition-colors">Resolve</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-mono text-gray-900">TKT-2033</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">Typo in Math 101 syllabus link</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Faculty: Dr. S. Chen</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-center">
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Low</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-center">
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">In Progress</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+                                        <button onclick="simulateAction('View Details', 'TKT-2033')" class="text-blue-600 hover:text-blue-900 transition-colors mr-3">View</button>
+                                        <button onclick="simulateAction('Set to In Progress', 'TKT-2033')" class="text-yellow-600 hover:text-yellow-900 transition-colors mr-3" disabled>Progress</button>
+                                        <button onclick="simulateAction('Resolve', 'TKT-2033')" class="text-green-600 hover:text-green-900 transition-colors">Resolve</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-mono text-gray-900">TKT-2032</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">Performance issue on grade report (BUG)</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Admin: M. Cruz</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-center">
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Medium</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-center">
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">Open</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+                                        <button onclick="simulateAction('View Details', 'TKT-2032')" class="text-blue-600 hover:text-blue-900 transition-colors mr-3">View</button>
+                                        <button onclick="simulateAction('Set to In Progress', 'TKT-2032')" class="text-yellow-600 hover:text-yellow-900 transition-colors mr-3">Progress</button>
+                                        <button onclick="simulateAction('Resolve', 'TKT-2032')" class="text-green-600 hover:text-green-900 transition-colors">Resolve</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. AUDIT LOGS PAGE -->
+            <div id="audit-logs-page" class="admin-page hidden p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">System Audit Logs & Security</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Security Card -->
+                    <div class="lg:col-span-1 bg-white p-6 rounded-lg shadow-md border-t-4 border-red-500">
+                        <h3 class="font-bold text-xl text-gray-800 mb-3 flex items-center space-x-2">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            <span>Critical Security Incidents</span>
+                        </h3>
+                        <p class="text-red-600 text-3xl font-extrabold">3</p>
+                        <p class="text-gray-600 mt-2">Unusual activity detected in the last 24 hours.</p>
+                        <button onclick="simulateAction('Run Security Scan', 'System')" class="mt-4 w-full bg-red-500 text-white p-2 rounded-lg hover:bg-red-600 transition-colors">Run Full System Scan</button>
+                    </div>
+                    
+                    <!-- Detailed Audit Log History -->
+                    <div class="lg:col-span-2 bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="font-bold text-xl text-gray-800 mb-4">Detailed System Audit Trail</h3>
+                        <div class="space-y-3 custom-scroll max-h-96 overflow-y-auto">
+                            <div class="bg-gray-50 p-3 rounded text-sm border-l-4 border-yellow-400">
+                                <span class="text-gray-500">[08:20 PM]</span> <span class="font-semibold text-yellow-700">CONFIG:</span> Dr. Neo modified 'Allow New Enrollment' to TRUE.
+                            </div>
+                            <div class="bg-gray-50 p-3 rounded text-sm border-l-4 border-red-400">
+                                <span class="text-gray-500">[08:15 PM]</span> <span class="font-semibold text-red-700">ALERT:</span> Failed login attempt detected on API gateway (IP: 192.168.1.10).
+                            </div>
+                            <div class="bg-gray-50 p-3 rounded text-sm border-l-4 border-blue-400">
+                                <span class="text-gray-500">[07:40 AM]</span> <span class="font-semibold text-blue-700">ACTION:</span> User Evelyn Lim broadcasted a Global Announcement.
+                            </div>
+                            <div class="bg-gray-50 p-3 rounded text-sm border-l-4 border-green-400">
+                                <span class="text-gray-500">[06:00 AM]</span> <span class="font-semibold text-green-700">INFO:</span> Scheduled database replication completed successfully.
+                            </div>
+                            <div class="bg-gray-50 p-3 rounded text-sm border-l-4 border-yellow-400">
+                                <span class="text-gray-500">[Yesterday 5:00 PM]</span> <span class="font-semibold text-yellow-700">CONFIG:</span> Dr. Neo initiated global cache flush.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="status-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4">
+        <div class="bg-white p-6 rounded-lg shadow-2xl max-w-sm w-full border-t-4 border-yellow-500">
+            <p id="modal-message" class="text-lg font-semibold text-gray-800 mb-4 text-center"></p>
+            <button onclick="document.getElementById('status-modal').classList.add('hidden')" class="w-full bg-gray-800 text-white font-bold py-2 rounded-lg hover:bg-gray-700 transition-colors">Close</button>
+        </div>
+    </div>
+
+    <script type="module">
+        // Import necessary Firebase functions (NOTE: Firestore write is omitted here as Super Admin functions are simulated)
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithCustomToken, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        
+        // Set Firebase log level (optional, but good for debugging)
+        setLogLevel('Debug');
+
+        // Global Firebase variables provided by the environment
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let db, auth;
+        let userId = 'unknown';
+        
+        
+        // --- Initialize and Authenticate Firebase ---
+        const initializeFirebase = async () => {
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                userId = auth.currentUser?.uid || crypto.randomUUID();
+                console.log("Firebase initialized. Super Admin signed in with ID:", userId);
+                
+                // Show the current user ID in the console for multi-user debugging
+                console.log("Current User ID (Super Admin):", userId);
+
+            } catch (error) {
+                console.error("Error initializing or authenticating Firebase:", error);
+            }
+        };
+
+        // --- Navigation Logic ---
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.admin-page');
+            const navButtons = document.querySelectorAll('.admin-nav-button');
+
+            pages.forEach(page => page.classList.add('hidden'));
+            document.getElementById(pageId).classList.remove('hidden');
+
+            navButtons.forEach(button => {
+                button.classList.remove('bg-gray-900', 'text-yellow-400');
+                button.classList.add('hover:bg-gray-600');
+            });
+            const activeButton = document.querySelector(`.admin-nav-button[data-page="${pageId}"]`);
+            if (activeButton) {
+                activeButton.classList.add('bg-gray-900', 'text-yellow-400');
+                activeButton.classList.remove('hover:bg-gray-600');
+            }
+        }
+        
+        // --- Simulated Action Modal ---
+        function simulateAction(actionName, targetName) {
+            const modal = document.getElementById('status-modal');
+            const message = document.getElementById('modal-message');
+            
+            // Simple logic to simulate action feedback
+            if (actionName === 'View Details') {
+                message.textContent = `Viewing details for ${targetName}. This is where the full complaint would be displayed.`;
+            } else {
+                message.textContent = `SUCCESS: ${actionName} executed for ${targetName}. Audit logged.`;
+            }
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        window.simulateAction = simulateAction; // Expose to global scope for onclick
+
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const navButtons = document.querySelectorAll('.admin-nav-button');
+
+            // Initial Page Load
+            showPage('super-dashboard-page');
+
+            // Navigation Button Listeners
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    showPage(button.dataset.page);
+                });
+            });
+
+            const updateDateTime = () => {
+                const now = new Date(); 
+                const optionsDate = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                const optionsTime = { hour: 'numeric', minute: 'numeric', hour12: true };
+                const formattedDate = now.toLocaleDateString('en-US', optionsDate);
+                const formattedTime = now.toLocaleTimeString('en-US', optionsTime);
+                const dateTimeElement = document.getElementById('date-time');
+                if (dateTimeElement) {
+                    dateTimeElement.textContent = `It's ${formattedDate}, ${formattedTime}`;
+                }
+            };
+            updateDateTime();
+            
+            initializeFirebase();
+        });
+    </script>
+
+</body>
+</html>

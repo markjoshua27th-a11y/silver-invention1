@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senior High School Enrollment</title>
+    <link rel="icon" type="image/png" href="logo.png">  
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="Script.cs"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <main>
+        <div id="enrollment-page" class="page p-6 md:p-8">
+            <div id="enrollment-form-container">
+                <form id="enrollment-form" class="relative max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-md">
+                    <a href="loginmodule.html" class="absolute top-4 right-4 text-3xl font-bold text-gray-400 hover:text-gray-600 transition-colors" aria-label="Close">&times;</a>
+                    <h2 class="text-2xl font-bold text-blue-900 border-b-2 border-yellow-400 pb-3 mb-6">Senior High School Enrollment Form (S.Y. 2025-2026)</h2>
+
+                    <fieldset class="mb-6">
+                        <legend class="text-lg font-semibold text-blue-800 mb-4">I. Personal Information</legend>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="md:col-span-1"><label class="block text-gray-700">Last Name</label><input type="text" required class="w-full mt-1 p-2 border rounded-md focus:ring-blue-500 focus:border-blue-500"></div>
+                            <div class="md:col-span-1"><label class="block text-gray-700">First Name</label><input type="text" required class="w-full mt-1 p-2 border rounded-md focus:ring-blue-500 focus:border-blue-500"></div>
+                            <div class="md:col-span-1"><label class="block text-gray-700">Middle Name</label><input type="text" class="w-full mt-1 p-2 border rounded-md focus:ring-blue-500 focus:border-blue-500"></div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                            <div><label class="block text-gray-700">Date of Birth</label><input type="date" required class="w-full mt-1 p-2 border rounded-md focus:ring-blue-500 focus:border-blue-500"></div>
+                            <div><label class="block text-gray-700">Sex</label><select class="w-full mt-1 p-2 border rounded-md focus:ring-blue-500 focus:border-blue-500"><option>Male</option><option>Female</option></select></div>
+                            <div><label class="block text-gray-700">Contact Number</label><input type="tel" required class="w-full mt-1 p-2 border rounded-md focus:ring-blue-500 focus:border-blue-500"></div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="mb-6">
+                        <legend class="text-lg font-semibold text-blue-800 mb-4">II. Academic Information</legend>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div><label class="block text-gray-700">Student Type</label><select class="w-full mt-1 p-2 border rounded-md focus:ring-blue-500 focus:border-blue-500"><option>New Student</option><option>Continuing Student</option><option>Transferee</option></select></div>
+                            <div><label class="block text-gray-700">Preferred Strand</label><select required class="w-full mt-1 p-2 border rounded-md focus:ring-blue-500 focus:border-blue-500"><option value="">Select a Strand</option><option>STEAM(Science, Technology, Engineering, the Arts, and Mathematics)</option><option>ABM(Accountancy, Business, and Management)</option><option>HUMSS(Humanities and Social Sciences)</option><option>GAS(General Academic Strand)</option></select></div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend class="text-lg font-semibold text-blue-800 mb-4">III. Document Submission</legend>
+                        <p class="text-sm text-gray-600 mb-4">Please upload the required documents. For continuing students, only the enrollment form is needed.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div><label class="block text-gray-700">Report Card (Form 138)</label><input type="file" class="w-full mt-1 text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"/></div>
+                            <div><label class="block text-gray-700">Birth Certificate (PSA)</label><input type="file" class="w-full mt-1 text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"/></div>
+                            <div><label class="block text-gray-700">Good Moral Certificate</label><input type="file" class="w-full mt-1 text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"/></div>
+                            <div><label class="block text-gray-700">2x2 ID Picture</label><input type="file" class="w-full mt-1 text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"/></div>
+                        </div>
+                    </fieldset>
+
+                    <div class="text-center mt-8">
+                        <button type="submit" class="bg-blue-700 text-white font-bold py-3 px-8 rounded-lg hover:bg-blue-800 transition-colors shadow-lg">Submit Enrollment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

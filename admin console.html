@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIIAS SHS Admin Console</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for better aesthetics */
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background-color: #93c5fd; /* blue-300 */
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background-color: #f3f4f6; /* gray-100 */
+        }
+        /* Ensure table columns display correctly on mobile by making the container scrollable */
+        .overflow-x-auto {
+            -webkit-overflow-scrolling: touch;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100">
+        <!-- Report Issue Button -->
+        <button id="reportIssueBtn" class="fixed top-6 right-6 bg-red-600 text-white px-4 py-2 rounded shadow hover:bg-red-700 z-50">Report Issue to Super Admin</button>
+
+        <!-- Report Issue Modal -->
+        <div id="reportModal" class="hidden fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
+            <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-md relative">
+                <h2 class="text-xl font-bold mb-4 text-blue-900">Report Issue to Super Admin</h2>
+                <form id="issueForm">
+                    <label for="issueDesc" class="block mb-2 font-medium">Issue Description:</label>
+                    <textarea id="issueDesc" name="issueDesc" rows="4" class="w-full border rounded p-2 mb-4" required></textarea>
+                    <label for="contactEmail" class="block mb-2 font-medium">Your Email (optional):</label>
+                    <input type="email" id="contactEmail" name="contactEmail" class="w-full border rounded p-2 mb-4">
+                    <div class="flex justify-end space-x-2">
+                        <button type="submit" class="bg-blue-800 text-white px-4 py-2 rounded hover:bg-blue-900">Submit</button>
+                        <button type="button" id="closeModalBtn" class="bg-gray-300 text-gray-700 px-4 py-2 rounded hover:bg-gray-400">Cancel</button>
+                    </div>
+                </form>
+                <div id="issueSuccess" class="hidden text-green-600 mt-4">Issue submitted! Thank you.</div>
+            </div>
+        </div>
+
+    <div id="app">
+        <!-- HEADER - ADMIN IDENTITY -->
+        <header class="bg-white shadow-md p-4 flex items-center justify-between sticky top-0 z-50">
+            <div class="flex items-center space-x-4">
+                <div class="bg-blue-800 p-2 rounded-lg">
+                   <!-- Placeholder logo for PIIAS Admin (slightly darker theme) -->
+                   <svg class="text-yellow-400" xmlns="http://www.w3.org/2000/svg" width="39" height="39" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 7-7 7-7-7z"></path><path d="M12 9l7 7-7 7-7-7z"></path></svg>
+                   </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold text-blue-900">Polaris Institute for Interdisciplinary Arts & Sciences</h1>
+                    <p class="text-sm text-gray-600">Administrative Console</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4 text-right">
+                <button class="relative text-gray-500 hover:text-gray-700 focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <!-- Notification for important administrative alerts -->
+                    <span class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">2</span>
+                </button>
+                <div class="flex items-center space-x-3">
+                    <!-- Placeholder Profile Image -->
+                    <img src="https://placehold.co/100x100/1e40af/ffffff?text=VP" alt="Admin Profile" class="w-12 h-12 rounded-full border-2 border-yellow-400 object-cover">
+                    <div>
+                        <p class="font-semibold text-gray-800">Ms. Evelyn Lim</p>
+                        <p class="text-xs text-gray-500">Vice Principal</p>
+                        <a href="loginmodule.html" class="text-red-600 hover:text-red-800 transition-colors">Log Out</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- NAVIGATION (Admin focused) -->
+        <nav class="bg-blue-800 text-white">
+            <ul class="flex justify-center items-center divide-x divide-blue-700" id="nav-buttons">
+                <!-- 1. Dashboard -->
+                <li class="flex-1">
+                    <button class="admin-nav-button w-full flex flex-col md:flex-row items-center justify-center space-x-0 md:space-x-2 p-3 text-center text-sm font-medium bg-blue-900 text-yellow-400" data-page="admin-dashboard-page">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                        <span>Dashboard</span>
+                    </button>
+                </li>
+                <!-- 2. Announcements -->
+                <li class="flex-1">
+                    <button class="admin-nav-button w-full flex flex-col md:flex-row items-center justify-center space-x-0 md:space-x-2 p-3 text-center text-sm font-medium hover:bg-blue-700" data-page="global-announcements-page">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22h6a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v1"></path><path d="M14 2v5h5"></path><path d="M10 9H2v8h8"></path><path d="M14 14.5c-.5-.5-1-.7-1.5-.5-1.5 1-2.4 1.7-2.9 2.1-.4.3-.5.7-.3 1 .2.3.6.4 1 .2.5-.4 1.5-1.1 3-2.1.5-.2.8-.5 1-.8.2-.3.2-.7 0-1L14 14.5z"></path></svg>
+                        <span>Announcements</span>
+                    </button>
+                </li>
+                <!-- 3. Staff Directory -->
+                <li class="flex-1">
+                    <button class="admin-nav-button w-full flex flex-col md:flex-row items-center justify-center space-x-0 md:space-x-2 p-3 text-center text-sm font-medium hover:bg-blue-700" data-page="staff-directory-page">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        <span>Directory</span>
+                    </button>
+                </li>
+                <!-- 4. Financial Hub (NEW) -->
+                <li class="flex-1">
+                    <button class="admin-nav-button w-full flex flex-col md:flex-row items-center justify-center space-x-0 md:space-x-2 p-3 text-center text-sm font-medium hover:bg-blue-700" data-page="financial-hub-page">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        <span>Financial Hub</span>
+                    </button>
+                </li>
+                <!-- 5. System Health -->
+                <li class="flex-1">
+                    <button class="admin-nav-button w-full flex flex-col md:flex-row items-center justify-center space-x-0 md:space-x-2 p-3 text-center text-sm font-medium hover:bg-blue-700" data-page="system-health-page">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"></path><path d="M18 20V4"></path><path d="M6 20v-4"></path></svg>
+                        <span>System Health</span>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+
+        <main>
+            <!-- 1. ADMIN DASHBOARD PAGE -->
+            <div id="admin-dashboard-page" class="admin-page p-6 md:p-8">
+                <div class="bg-gradient-to-r from-blue-700 to-blue-900 text-white p-6 rounded-lg shadow-lg mb-8">
+                    <h2 class="text-3xl font-bold">Administrative Command Center</h2>
+                    <p id="date-time" class="mt-2 text-blue-200">Loading date and time...</p>
+                    <p class="mt-1 text-blue-200">System is stable. Ready for oversight tasks.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-yellow-500">
+                        <h3 class="font-bold text-xl text-blue-800 mb-3 flex items-center space-x-2">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                            <span>Total Staff</span>
+                        </h3>
+                        <p class="text-4xl font-extrabold text-blue-600 mb-2">35</p>
+                        <p class="text-gray-600">Facilitators and Administrators.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-yellow-500">
+                        <h3 class="font-bold text-xl text-blue-800 mb-3 flex items-center space-x-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="17" x2="12" y2="17"></line></svg>
+                            <span>Pending Approvals</span>
+                        </h3>
+                        <p class="text-4xl font-extrabold text-red-600 mb-2">4</p>
+                        <p class="text-gray-600">Budget, Leave, and System Access requests.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-yellow-500">
+                        <h3 class="font-bold text-xl text-blue-800 mb-3 flex items-center space-x-2">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                            <span>Active Announcements</span>
+                        </h3>
+                        <p class="text-4xl font-extrabold text-green-600 mb-2">1</p>
+                        <p class="text-gray-600">Currently live staff-wide message.</p>
+                    </div>
+                    
+                     <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-yellow-500">
+                        <h3 class="font-bold text-xl text-blue-800 mb-3 flex items-center space-x-2">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            <span>Active Students</span>
+                        </h3>
+                        <p class="text-4xl font-extrabold text-blue-600 mb-2">550</p>
+                        <p class="text-gray-600">Enrolled in Senior High School.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. GLOBAL ANNOUNCEMENTS PAGE -->
+            <div id="global-announcements-page" class="admin-page hidden p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-blue-900 mb-6">Staff-Wide Announcement Broadcast</h2>
+                
+                <div class="bg-white p-6 rounded-lg shadow-2xl border-t-4 border-blue-600">
+                    <h3 class="text-xl font-bold text-blue-800 mb-4">Create New Global Message</h3>
+                    <p class="text-gray-600 mb-4">This message will instantly appear on the dashboards of all facilitators and staff.</p>
+                    
+                    <div class="mb-4">
+                        <label for="announcement-title" class="block text-sm font-medium text-gray-700 mb-2">Announcement Title</label>
+                        <input type="text" id="announcement-title" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-yellow-500 focus:border-yellow-500" placeholder="e.g., Mandatory Security Update Briefing">
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="announcement-body" class="block text-sm font-medium text-gray-700 mb-2">Message Body</label>
+                        <textarea id="announcement-body" rows="6" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-yellow-500 focus:border-yellow-500" placeholder="Provide detailed instructions or information here..."></textarea>
+                    </div>
+                    
+                    <button onclick="postAnnouncement()" id="post-announcement-btn" class="w-full md:w-auto bg-gradient-to-r from-blue-600 to-blue-800 text-white font-bold py-3 px-6 rounded-lg shadow-lg hover:from-blue-700 hover:to-blue-900 transition-colors flex items-center justify-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5V19"></path><path d="M5 12h14"></path></svg>
+                        <span>Broadcast Announcement to Staff</span>
+                    </button>
+                    
+                    <p id="announcement-status" class="mt-4 text-sm font-medium text-green-600 hidden text-center md:text-left"></p>
+                </div>
+            </div>
+
+            <!-- 3. STAFF DIRECTORY PAGE (Simulated Data) -->
+            <div id="staff-directory-page" class="admin-page hidden p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-blue-900 mb-6">PIIAS Staff Directory</h2>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="staff-directory">
+                        <!-- Directory cards will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. FINANCIAL HUB PAGE (NEW FEATURE) -->
+            <div id="financial-hub-page" class="admin-page hidden p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-blue-900 mb-6">Student Financial Oversight</h2>
+                
+                <div class="bg-white p-6 rounded-lg shadow-2xl border-t-4 border-yellow-600">
+                    <h3 class="text-xl font-bold text-blue-800 mb-4">Enrollment and Payment Status Summary</h3>
+                    
+                    <!-- Filter/View Controls -->
+                    <div class="flex flex-wrap gap-3 mb-6">
+                        <button class="financial-filter-button px-4 py-2 rounded-lg font-semibold transition-colors shadow-md bg-blue-100 text-blue-800 border-2 border-blue-800" data-filter="all">
+                            All Enrolled Students (<span id="count-all">0</span>)
+                        </button>
+                        <button class="financial-filter-button px-4 py-2 rounded-lg font-semibold transition-colors shadow-md bg-gray-100 text-gray-600 border-2 border-gray-300 hover:bg-gray-200" data-filter="paid">
+                            Fully Paid (<span id="count-paid">0</span>)
+                        </button>
+                        <button class="financial-filter-button px-4 py-2 rounded-lg font-semibold transition-colors shadow-md bg-gray-100 text-gray-600 border-2 border-gray-300 hover:bg-gray-200" data-filter="balance">
+                            With Outstanding Balance (<span id="count-balance">0</span>)
+                        </button>
+                    </div>
+
+                    <!-- Student List Table -->
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Student Name</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Strand / Grade</th>
+                                    <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Balance Due (PHP)</th>
+                                    <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="student-financial-list" class="bg-white divide-y divide-gray-200">
+                                <!-- Student rows will be injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 5. SYSTEM HEALTH PAGE (Simulated Data) -->
+            <div id="system-health-page" class="admin-page hidden p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-blue-900 mb-6">System Health and Logs</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Status Card -->
+                    <div class="lg:col-span-1 bg-white p-6 rounded-lg shadow-md border-t-4 border-green-500">
+                        <h3 class="font-bold text-xl text-blue-800 mb-3 flex items-center space-x-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="M22 4L12 14.01l-3-3"></path></svg>
+                            <span>Overall Status: Operational</span>
+                        </h3>
+                        <p class="text-green-600 text-3xl font-extrabold">100% UPTIME</p>
+                        <p class="text-gray-600 mt-2">All services (LMS, Auth, Database) are running smoothly.</p>
+                    </div>
+                    
+                    <!-- Log History -->
+                    <div class="lg:col-span-2 bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="font-bold text-xl text-blue-800 mb-4">Recent Activity Logs</h3>
+                        <div class="space-y-3 custom-scroll max-h-80 overflow-y-auto">
+                            <div class="bg-gray-50 p-3 rounded text-sm border-l-4 border-red-400">
+                                <span class="text-gray-500">[08:15 AM]</span> <span class="font-semibold text-red-700">ALERT:</span> Failed login attempt detected on API gateway (IP: 192.168.1.10).
+                            </div>
+                            <div class="bg-gray-50 p-3 rounded text-sm border-l-4 border-yellow-400">
+                                <span class="text-gray-500">[07:40 AM]</span> <span class="font-semibold text-yellow-700">WARNING:</span> Database load high (85%) during automated backup window.
+                            </div>
+                            <div class="bg-gray-50 p-3 rounded text-sm border-l-4 border-green-400">
+                                <span class="text-gray-500">[06:00 AM]</span> <span class="font-semibold text-green-700">INFO:</span> Scheduled maintenance completed successfully.
+                            </div>
+                            <div class="bg-gray-50 p-3 rounded text-sm border-l-4 border-blue-400">
+                                <span class="text-gray-500">[Yesterday 5:00 PM]</span> <span class="font-semibold text-blue-700">ACTION:</span> User Evelyn Lim posted Global Announcement.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module">
+        // Import necessary Firebase functions
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithCustomToken, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, setDoc, doc, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        
+        // Set Firebase log level (optional, but good for debugging)
+        setLogLevel('Debug');
+
+        // Global Firebase variables provided by the environment
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let db, auth;
+        let userId = 'unknown';
+        
+        // Simulated Staff Data for the Directory
+        const staffList = [
+            { name: 'Ms. Evelyn Lim', role: 'Vice Principal', department: 'Administration', email: 'elim@piias.edu' },
+            { name: 'Dr. John Reyes', role: 'Head of Academics', department: 'Academics', email: 'jreyes@piias.edu' },
+            { name: 'Mr. Juan Dela Cruz', role: 'Facilitator (URBECO)', department: 'SHS Faculty', email: 'jdelacruz@piias.edu' },
+            { name: 'Ms. Alice Chen', role: 'Facilitator (Physics)', department: 'SHS Faculty', email: 'achen@piias.edu' },
+            { name: 'Mr. David Lee', role: 'IT Support', department: 'IT Department', email: 'dlee@piias.edu' },
+            { name: 'Ms. Sarah Gonzales', role: 'Registrar', department: 'Administration', email: 'sgonzales@piias.edu' },
+        ];
+        
+        // Simulated Student Financial Data for the Financial Hub
+        const studentFinancialData = [
+            { id: 1001, name: 'Anya Lopez', strand: 'STEM', grade: 11, balance: 0, status: 'Paid' },
+            { id: 1002, name: 'Benito Torres', strand: 'HUMSS', grade: 12, balance: 2500, status: 'Balance' },
+            { id: 1003, name: 'Chloe Lim', strand: 'ABM', grade: 11, balance: 0, status: 'Paid' },
+            { id: 1004, name: 'Diego Ramos', strand: 'GAS', grade: 12, balance: 12500.50, status: 'Balance' },
+            { id: 1005, name: 'Elias Santos', strand: 'STEM', grade: 11, balance: 5000, status: 'Balance' },
+            { id: 1006, name: 'Fiona Garcia', strand: 'HUMSS', grade: 12, balance: 0, status: 'Paid' },
+            { id: 1007, name: 'Gabriel Mendoza', strand: 'ABM', grade: 11, balance: 0, status: 'Paid' },
+            { id: 1008, name: 'Hannah Cruz', strand: 'GAS', grade: 11, balance: 750.00, status: 'Balance' },
+            { id: 1009, name: 'Isaac Perez', strand: 'STEM', grade: 12, balance: 0, status: 'Paid' },
+            { id: 1010, name: 'Jasmine King', strand: 'ABM', grade: 12, balance: 0, status: 'Paid' },
+            // Placeholder for the remaining 540 students (to match the dashboard card)
+            { id: 1011, name: 'Kyle Ocampo', strand: 'STEM', grade: 11, balance: 0, status: 'Paid' },
+            { id: 1012, name: 'Lia Perez', strand: 'HUMSS', grade: 12, balance: 3200, status: 'Balance' },
+            // Add a few more to make the demo list more visible
+            { id: 1013, name: 'Mia Dizon', strand: 'ABM', grade: 11, balance: 0, status: 'Paid' },
+            { id: 1014, name: 'Nico Tan', strand: 'GAS', grade: 12, balance: 1500, status: 'Balance' },
+            { id: 1015, name: 'Omar Frias', strand: 'STEM', grade: 11, balance: 0, status: 'Paid' },
+        ];
+
+
+        // --- Initialize and Authenticate Firebase ---
+        const initializeFirebase = async () => {
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                userId = auth.currentUser?.uid || crypto.randomUUID();
+                console.log("Firebase initialized. Admin signed in with ID:", userId);
+                
+                // Show the current user ID in the console for multi-user debugging
+                console.log("Current User ID (Admin):", userId);
+
+            } catch (error) {
+                console.error("Error initializing or authenticating Firebase:", error);
+            }
+        };
+
+        // --- Navigation Logic ---
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.admin-page');
+            const navButtons = document.querySelectorAll('.admin-nav-button');
+
+            pages.forEach(page => page.classList.add('hidden'));
+            document.getElementById(pageId).classList.remove('hidden');
+
+            navButtons.forEach(button => {
+                button.classList.remove('bg-blue-900', 'text-yellow-400');
+                button.classList.add('hover:bg-blue-700');
+            });
+            const activeButton = document.querySelector(`.admin-nav-button[data-page="${pageId}"]`);
+            if (activeButton) {
+                activeButton.classList.add('bg-blue-900', 'text-yellow-400');
+                activeButton.classList.remove('hover:bg-blue-700');
+            }
+            
+            // Special initialization for the Financial Hub
+            if (pageId === 'financial-hub-page') {
+                loadFinancialHub('all');
+            }
+        }
+        
+        // --- Global Announcement Function ---
+        const postAnnouncement = async () => {
+            if (!db) return;
+
+            const titleInput = document.getElementById('announcement-title');
+            const bodyInput = document.getElementById('announcement-body');
+            const statusMessage = document.getElementById('announcement-status');
+            const title = titleInput.value.trim();
+            const body = bodyInput.value.trim();
+
+            if (title === "" || body === "") {
+                statusMessage.textContent = 'Please provide both a title and a message body.';
+                statusMessage.classList.remove('text-green-600', 'hidden');
+                statusMessage.classList.add('text-red-600');
+                return;
+            }
+
+            statusMessage.classList.remove('text-red-600', 'text-green-600', 'hidden');
+            statusMessage.textContent = 'Broadcasting announcement...';
+
+            // Public Firestore Path: /artifacts/{appId}/public/data/staff_announcements/latestStaffAnnouncement
+            const docRef = doc(db, 
+                `artifacts/${appId}/public/data/staff_announcements`, 
+                'latestStaffAnnouncement' // Fixed document ID for real-time listener on other staff consoles
+            );
+
+            try {
+                await setDoc(docRef, {
+                    title: title,
+                    body: body,
+                    timestamp: new Date().toISOString(),
+                    authorId: userId,
+                    authorName: 'Ms. Evelyn Lim (VP)' // Hardcoded author for simulation
+                });
+
+                statusMessage.textContent = 'Global Announcement successfully broadcasted!';
+                statusMessage.classList.add('text-green-600');
+                titleInput.value = ''; 
+                bodyInput.value = '';
+
+            } catch (e) {
+                console.error("Error writing document: ", e);
+                statusMessage.textContent = 'Failed to broadcast announcement. Check console for details.';
+                statusMessage.classList.add('text-red-600');
+            }
+        };
+        
+        // --- Staff Directory Functions (Simulated) ---
+        function loadStaffDirectory() {
+            const directoryContainer = document.getElementById('staff-directory');
+            directoryContainer.innerHTML = '';
+            
+            staffList.forEach(staff => {
+                const initials = staff.name.split(' ').map(n => n[0]).join('');
+                const color = staff.department === 'Administration' ? 'bg-red-500' : (staff.department === 'IT Department' ? 'bg-yellow-500' : 'bg-blue-500');
+
+                const cardHtml = `
+                    <div class="bg-gray-50 p-4 rounded-lg shadow-sm border border-gray-200 flex items-center space-x-4">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center font-bold text-white text-lg ${color}">
+                            ${initials}
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-900">${staff.name}</p>
+                            <p class="text-sm text-blue-700">${staff.role}</p>
+                            <p class="text-xs text-gray-500">${staff.department}</p>
+                            <p class="text-xs text-gray-500 mt-1 hover:text-blue-600 cursor-pointer" onclick="copyToClipboard('${staff.email}')">${staff.email}</p>
+                        </div>
+                    </div>
+                `;
+                directoryContainer.innerHTML += cardHtml;
+            });
+        }
+        
+        // --- Financial Hub Functions (NEW) ---
+        let currentFinancialFilter = 'all';
+
+        function formatCurrency(amount) {
+            // Format to Philippine Pesos
+            return new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' }).format(amount);
+        }
+
+        function loadFinancialHub(filter = 'all') {
+            currentFinancialFilter = filter;
+            const listBody = document.getElementById('student-financial-list');
+            listBody.innerHTML = '';
+            
+            // 1. Filter Data
+            let filteredStudents;
+            const allStudentsForCount = studentFinancialData; // Use the simulated list for this demo
+            
+            if (filter === 'paid') {
+                filteredStudents = allStudentsForCount.filter(s => s.balance === 0);
+            } else if (filter === 'balance') {
+                filteredStudents = allStudentsForCount.filter(s => s.balance > 0);
+            } else { // 'all'
+                filteredStudents = allStudentsForCount;
+            }
+
+            // 2. Update Counts
+            const paidCount = allStudentsForCount.filter(s => s.balance === 0).length;
+            const balanceCount = allStudentsForCount.filter(s => s.balance > 0).length;
+            const allCount = allStudentsForCount.length;
+
+            document.getElementById('count-all').textContent = allCount;
+            document.getElementById('count-paid').textContent = paidCount;
+            document.getElementById('count-balance').textContent = balanceCount;
+            
+            // 3. Update Button Styles
+            document.querySelectorAll('.financial-filter-button').forEach(btn => {
+                // Reset styles
+                btn.classList.remove('bg-blue-100', 'text-blue-800', 'border-blue-800', 'bg-green-100', 'text-green-800', 'border-green-800', 'bg-red-100', 'text-red-800', 'border-red-800');
+                // Apply default inactive styles
+                btn.classList.add('bg-gray-100', 'border-gray-300', 'text-gray-600', 'hover:bg-gray-200');
+
+                // Apply active styles
+                if (btn.dataset.filter === filter) {
+                    btn.classList.remove('bg-gray-100', 'border-gray-300', 'text-gray-600', 'hover:bg-gray-200');
+                    if (filter === 'paid') {
+                        btn.classList.add('bg-green-100', 'border-green-800', 'text-green-800');
+                    } else if (filter === 'balance') {
+                        btn.classList.add('bg-red-100', 'border-red-800', 'text-red-800');
+                    } else { // all
+                        btn.classList.add('bg-blue-100', 'border-blue-800', 'text-blue-800');
+                    }
+                }
+            });
+
+            // 4. Render Rows
+            if (filteredStudents.length === 0) {
+                listBody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="px-6 py-4 text-center text-sm text-gray-500">
+                            No students found matching this criteria.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            filteredStudents.forEach(student => {
+                const balanceDisplay = student.balance > 0 
+                    ? `<span class="font-semibold text-red-600">${formatCurrency(student.balance)}</span>`
+                    : `<span class="text-gray-500">None</span>`;
+
+                const statusTag = student.status === 'Paid'
+                    ? `<span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Fully Paid</span>`
+                    : `<span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">Balance Due</span>`;
+
+                const row = `
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${student.name} (#${student.id})</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${student.strand} (G${student.grade})</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-right text-sm">
+                            ${balanceDisplay}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-center text-sm">
+                            ${statusTag}
+                        </td>
+                    </tr>
+                `;
+                listBody.innerHTML += row;
+            });
+        }
+        
+        // Simple clipboard copy function
+        function copyToClipboard(text) {
+             const tempInput = document.createElement('input');
+             tempInput.value = text;
+             document.body.appendChild(tempInput);
+             tempInput.select();
+             try {
+                document.execCommand('copy');
+                // Use a temporary status message in the announcement section for feedback
+                const statusMessage = document.getElementById('announcement-status');
+                if (statusMessage) {
+                    statusMessage.textContent = `Copied ${text} to clipboard!`;
+                    statusMessage.classList.remove('text-red-600', 'hidden');
+                    statusMessage.classList.add('text-green-600');
+                    setTimeout(() => statusMessage.classList.add('hidden'), 3000);
+                }
+             } catch (err) {
+                 console.error('Could not copy text: ', err);
+             }
+             document.body.removeChild(tempInput);
+        }
+        window.copyToClipboard = copyToClipboard; // Expose to global scope for onclick
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const navButtons = document.querySelectorAll('.admin-nav-button');
+            const filterButtons = document.querySelectorAll('.financial-filter-button');
+
+            // Initial Page Load
+            showPage('admin-dashboard-page');
+            loadStaffDirectory(); // Load staff data on startup
+            loadFinancialHub('all'); // Load financial data initially
+
+            // Navigation Button Listeners
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    showPage(button.dataset.page);
+                });
+            });
+            
+            // Financial Hub Filter Listeners
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    loadFinancialHub(button.dataset.filter);
+                });
+            });
+
+            const updateDateTime = () => {
+                const now = new Date(); 
+                const optionsDate = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                const optionsTime = { hour: 'numeric', minute: 'numeric', hour12: true };
+                const formattedDate = now.toLocaleDateString('en-US', optionsDate);
+                const formattedTime = now.toLocaleTimeString('en-US', optionsTime);
+                const dateTimeElement = document.getElementById('date-time');
+                if (dateTimeElement) {
+                    dateTimeElement.textContent = `It's ${formattedDate}, ${formattedTime}`;
+                }
+            };
+            updateDateTime();
+            
+            initializeFirebase();
+        });
+                });
+
+        // Report Issue Modal Logic
+        const reportBtn = document.getElementById('reportIssueBtn');
+        const modal = document.getElementById('reportModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const issueForm = document.getElementById('issueForm');
+        const issueSuccess = document.getElementById('issueSuccess');
+
+        reportBtn.onclick = () => {
+            modal.classList.remove('hidden');
+            issueSuccess.classList.add('hidden');
+            issueForm.style.display = 'block';
+        };
+        closeModalBtn.onclick = () => {
+            modal.classList.add('hidden');
+        };
+        issueForm.onsubmit = (e) => {
+            e.preventDefault();
+            // Simulate submission
+            issueForm.style.display = 'none';
+            issueSuccess.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                issueForm.reset();
+                issueForm.style.display = 'block';
+                issueSuccess.classList.add('hidden');
+            }, 2000);
+        };
+        </script>
+
+</body>
+</html>
